@@ -3,48 +3,200 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="XG-cyhilu，软件开发者、XG-STUDIO 创始人。收录 Windows 原生应用、图形渲染、Web 组件等开源项目和技术文档。">
   <title>XG-cyhilu · 个人主页</title>
-  <style>
-    :root {
-      color-scheme: light dark;
-      --bg: #f7f9fc;
-      --text: #15233b;
-      --muted: #53627a;
-      --accent: #245ac6;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #101725;
-        --text: #f2f6ff;
-        --muted: #acb9cf;
-        --accent: #91b8ff;
-      }
-    }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, sans-serif;
-      text-align: center;
-    }
-    h1 { margin: .3em 0 0; font-size: clamp(2.5rem, 8vw, 4.5rem); letter-spacing: -.05em; }
-    p { margin: .75rem 0 2rem; color: var(--muted); }
-    a { color: var(--accent); font-weight: 600; text-underline-offset: .3em; }
-  </style>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/space.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="terrain.js"></script>
+  <script defer src="main.js"></script>
 </head>
-<body>
+<body id="home">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 4.5v15C6 19 9 19 12 21c3-2 6-2 10-1.5v-15C18 4 15 4 12 6Zm0 0v15"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1.5v2M12 20.5v2M1.5 12h2m17 0h2M4.5 4.5 6 6m12 12 1.5 1.5m-15 0L6 18M18 6l1.5-1.5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21.5 13.5A9.6 9.6 0 0 1 10.5 2.5a9.7 9.7 0 1 0 11 11Z"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="box" viewBox="0 0 24 24"><path d="m12 1.8 9 5.1v10.2l-9 5.1-9-5.1V6.9ZM3.4 7.1 12 12l8.6-4.9M12 12v10"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m12 2 10 5.3-10 5.3L2 7.3ZM2 12l10 5.3L22 12M2 16.7 12 22l10-5.3"/></symbol>
+  </svg>
+
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#home" aria-label="XG-cyhilu 首页"><img src="mark.svg" alt="" width="54" height="28"></a>
+      <nav aria-label="页面导航">
+        <a href="#home" aria-current="location">首页</a>
+        <a href="#links">快捷链接</a>
+        <a href="#projects">开源项目</a>
+        <button type="button" id="about-button" aria-haspopup="dialog">关于我</button>
+      </nav>
+      <div class="tools">
+        <div class="clock">
+          <svg class="icon" aria-hidden="true"><use href="#globe"/></svg>
+          <time id="clock" aria-label="北京时间"></time><span>UTC+8</span>
+        </div>
+        <button type="button" class="icon-button" id="find-button" aria-label="快速跳转" title="快速跳转 (Ctrl K)" aria-haspopup="dialog">
+          <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
+        </button>
+        <button type="button" class="icon-button" id="theme" aria-label="切换主题" title="切换主题">
+          <svg class="icon" aria-hidden="true"><use href="#sun"/><use href="#moon"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
   <main>
-    <svg width="84" height="56" viewBox="0 0 84 56" aria-hidden="true">
-      <circle cx="60" cy="15" r="10" fill="#ffac52"/>
-      <path d="M4 49 31 10 46 32 53 23 80 49Z" fill="var(--accent)"/>
-    </svg>
-    <h1>XG-cyhilu</h1>
-    <p>个人主页建设中，欢迎稍后再来。</p>
-    <a href="https://github.com/XG-cyhilu">GitHub <span aria-hidden="true">↗</span></a>
+    <div class="hero">
+      <div class="wrap intro">
+        <div class="identity">
+          <p class="eyebrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 7 7-7 7m9 0h9"/></svg>Developer Profile</p>
+          <h1>XG-cyhilu<span aria-hidden="true"></span></h1>
+          <p class="role">软件开发者 <span>/</span> XG-STUDIO 创始人</p>
+          <ul class="stack" aria-label="主要开发技术">
+            <li>C++</li><li>Web</li><li>.NET</li><li>Direct3D</li>
+          </ul>
+        </div>
+        <canvas id="terrain" aria-hidden="true"></canvas>
+      </div>
+    </div>
+
+    <section class="wrap" id="links" aria-labelledby="links-title">
+      <div class="section-heading">
+        <h2 id="links-title">快捷链接</h2><span lang="en">Quick Links</span>
+        <div class="rule"></div>
+      </div>
+      <div class="shortcuts">
+        <a class="panel" href="https://github.com/XG-cyhilu" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.26.8-.57v-2.17c-3.24.7-3.92-1.38-3.92-1.38-.52-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.1-.75.4-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.19-3.12-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.2 1.19a11.05 11.05 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.07.74.81 1.18 1.85 1.18 3.12 0 4.46-2.72 5.44-5.3 5.73.42.36.78 1.06.78 2.15v3.19c0 .31.21.68.8.57A11.6 11.6 0 0 0 12 .7Z"/></svg>
+          <span><strong>GitHub</strong><small>XG-cyhilu</small></span>
+          <svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a class="panel" href="https://github.com/XG-STUDIO-Dev" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M4 21V6l10-3v18m0-13 6 2v11M8 9h2m-2 4h2m-2 4h2"/></svg>
+          <span><strong>XG-STUDIO</strong><small>XG-STUDIO-Dev</small></span>
+          <svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a class="panel" href="https://wiki.shit.team/wiki/XG-cyhilu" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#book"/></svg>
+          <span><strong>个人 Wiki</strong><small>SHITP WIKI</small></span>
+          <svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a class="panel" href="https://qm.qq.com/q/hZL1qd8kf0" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 15.5H7L2 19v-9a7 7 0 0 1 7-7h3a6.6 6.6 0 0 1 6.5 6M6.5 9.3h.1m3.5 0h.1m3.5 0h.1"/><path d="M22 21.5 18 19h-3a4.5 4.5 0 1 1 0-9h2.5a4.5 4.5 0 0 1 4.5 4.5Z"/></svg>
+          <span><strong>QQ 交流群</strong><small>XG-STUDIO &amp; MC</small></span>
+          <svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="wrap" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <h2 id="projects-title">开源项目</h2><span lang="en">Projects</span>
+        <div class="rule"></div>
+        <div class="views" role="group" aria-label="项目布局">
+          <button type="button" aria-pressed="true" title="网格视图" aria-label="网格视图" data-view="grid">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg>
+          </button>
+          <button type="button" aria-pressed="false" title="列表视图" aria-label="列表视图" data-view="list">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="projects">
+        <article class="panel">
+          <h3><a href="https://github.com/XG-STUDIO-Dev/XGStudio-cpp-UI-Pro" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#layers"/></svg>XGStudio-cpp-UI-Pro
+            <svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg>
+          </a></h3>
+          <p>基于 Direct3D 11 的 Windows 自绘控件库。</p>
+          <span class="tech">C++17 <b>/</b> HLSL</span>
+          <a class="docs" href="https://xg-studio-dev.github.io/XG-STUDIO-DOCS/projects/xgstudio-cpp-ui-pro/index.html" target="_blank" rel="noopener" aria-label="XGStudio-cpp-UI-Pro 文档"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>文档</a>
+        </article>
+        <article class="panel">
+          <h3><a href="https://github.com/XG-cyhilu/GitForge" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 7.5v9M18 7.5c0 7-12 3-12 9"/></svg>GitForge
+            <svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg>
+          </a></h3>
+          <p>中文 Git 图形客户端，内置 libgit2，单文件运行。</p>
+          <span class="tech">C++ <b>/</b> WebView2</span>
+          <a class="docs" href="https://xg-studio-dev.github.io/XG-STUDIO-DOCS/projects/gitforge/index.html" target="_blank" rel="noopener" aria-label="GitForge 文档"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>文档</a>
+        </article>
+        <article class="panel">
+          <h3><a href="https://github.com/XG-STUDIO-Dev/Void-Craft-Launcher--VCL" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#box"/></svg>Void Craft Launcher
+            <svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg>
+          </a></h3>
+          <p>面向 Minecraft Java 版的原生启动器。</p>
+          <span class="tech">C++17 <b>/</b> Direct2D</span>
+          <a class="docs" href="https://xg-studio-dev.github.io/XG-STUDIO-DOCS/projects/void-craft-launcher/index.html" target="_blank" rel="noopener" aria-label="Void Craft Launcher 文档"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>文档</a>
+        </article>
+        <article class="panel">
+          <h3><a href="https://github.com/XG-STUDIO-Dev/fluent-core" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3.5h19v17h-19zM2.5 9h19m-12 0v11.5M6 6.2h.1m2.9 0h.1"/></svg>fluent-core
+            <svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg>
+          </a></h3>
+          <p>遵循 Fluent 2 设计规范的原生 Web 控件库。</p>
+          <span class="tech">TypeScript <b>/</b> Web</span>
+          <a class="docs" href="https://xg-studio-dev.github.io/XG-STUDIO-DOCS/projects/fluent-core/index.html" target="_blank" rel="noopener" aria-label="fluent-core 文档"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>文档</a>
+        </article>
+        <article class="panel">
+          <h3><a href="https://github.com/XG-STUDIO-Dev/XGStudio-cpp-Core" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zm4 4h6v6H9ZM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg>XGStudio-cpp-Core
+            <svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg>
+          </a></h3>
+          <p>可独立使用的日志、进程、网络等 C++ 组件。</p>
+          <span class="tech">C++17 <b>/</b> CMake</span>
+          <a class="docs" href="https://xg-studio-dev.github.io/XG-STUDIO-DOCS/projects/xgstudio-cpp-core/index.html" target="_blank" rel="noopener" aria-label="XGStudio-cpp-Core 文档"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>文档</a>
+        </article>
+        <article class="panel">
+          <h3><a href="https://github.com/XG-cyhilu/Material-Collection" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h13v13H3zM8 8h13v13H8zM8 12l4-4m0 8 4-4"/></svg>Material-Collection
+            <svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg>
+          </a></h3>
+          <p>对照实现 Windows 11 的多种玻璃材质效果。</p>
+          <span class="tech">Direct3D 11 <b>/</b> WebGL</span>
+          <a class="docs" href="https://xg-studio-dev.github.io/XG-STUDIO-DOCS/projects/material-collection/index.html" target="_blank" rel="noopener" aria-label="Material-Collection 文档"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>文档</a>
+        </article>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="wrap">
+      <small>© 2026 XG-cyhilu</small>
+      <div class="friends">
+        友情链接
+        <a href="https://xg-studio-dev.github.io/XG-STUDIO-DOCS/" target="_blank" rel="noopener">XG-STUDIO 文档中心<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <a class="icon-button" href="#home" aria-label="返回顶部" title="返回顶部"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a>
+    </div>
+  </footer>
+
+  <dialog id="about" aria-labelledby="about-title">
+    <form method="dialog"><button class="icon-button" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></form>
+    <img src="avatar.png" width="76" height="76" alt="XG 的 GitHub 头像" loading="lazy">
+    <h2 id="about-title">你好，我是 XG。</h2>
+    <p>我是 XG-STUDIO 的创始人，主要用 C++、Web 技术和 .NET 开发桌面应用。在工作室的项目里，我用 Direct2D 和 Direct3D 绘制 Windows 控件，也用 HLSL 实现材质效果。</p>
+    <p>除了写代码，我也做编辑，管理 XG-STUDIO &amp; MC 交流群。欢迎来聊桌面开发和 Minecraft。</p>
+    <a href="https://wiki.shit.team/wiki/XG-cyhilu" target="_blank" rel="noopener">查看个人 Wiki<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </dialog>
+
+  <dialog id="finder" aria-label="快速跳转">
+    <form method="dialog">
+      <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
+      <input type="search" autocomplete="off" placeholder="搜索链接、项目或文档" aria-label="搜索链接、项目或文档" autofocus>
+      <button class="icon-button" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </form>
+    <div class="results"></div>
+    <p role="status" hidden>没有匹配的链接</p>
+  </dialog>
 </body>
 </html>
