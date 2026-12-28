@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XG-cyhilu · 个人主页</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f7f9fc;
+      --text: #15233b;
+      --muted: #53627a;
+      --accent: #245ac6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101725;
+        --text: #f2f6ff;
+        --muted: #acb9cf;
+        --accent: #91b8ff;
+      }
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, sans-serif;
+      text-align: center;
+    }
+    h1 { margin: .3em 0 0; font-size: clamp(2.5rem, 8vw, 4.5rem); letter-spacing: -.05em; }
+    p { margin: .75rem 0 2rem; color: var(--muted); }
+    a { color: var(--accent); font-weight: 600; text-underline-offset: .3em; }
+  </style>
+</head>
+<body>
+  <main>
+    <svg width="84" height="56" viewBox="0 0 84 56" aria-hidden="true">
+      <circle cx="60" cy="15" r="10" fill="#ffac52"/>
+      <path d="M4 49 31 10 46 32 53 23 80 49Z" fill="var(--accent)"/>
+    </svg>
+    <h1>XG-cyhilu</h1>
+    <p>个人主页建设中，欢迎稍后再来。</p>
+    <a href="https://github.com/XG-cyhilu">GitHub <span aria-hidden="true">↗</span></a>
+  </main>
+</body>
+</html>
