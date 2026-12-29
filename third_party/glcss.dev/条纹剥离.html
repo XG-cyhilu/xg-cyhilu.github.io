@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>glcss · 条纹玻璃</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{background:#0b0e14}
+.gl-canvas{position:absolute;inset:0;overflow:hidden;container-type:inline-size;}.gl-canvas>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gl-canvas{position:fixed;inset:0;width:100vw;height:100vh}
+</style>
+<style>.gl-brand{position:fixed;top:16px;left:16px;z-index:9999;display:flex;align-items:center;gap:8px;pointer-events:none;user-select:none;line-height:1}.gl-brand__mark{display:inline-flex;height:32px;width:32px;flex:0 0 auto}.gl-brand__mark img{height:100%;width:auto;display:block}.gl-brand__mark svg{height:100%;width:100%;display:block}.gl-brand__text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;font-weight:800;letter-spacing:-.3px;color:#ffffff;white-space:nowrap}</style></head>
+<body><div class="gl-brand"><span class="gl-brand__mark"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="10" y="10" width="60" height="60" rx="8" fill="none" stroke="#10B981" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="150 90"><animate attributeName="stroke-dashoffset" from="0" to="240" dur="3s" repeatCount="indefinite"/></rect><circle r="4.5" fill="#ffffff"><animateMotion dur="3s" repeatCount="indefinite" path="M10 40 L40 70 L70 40 L40 10 Z"/></circle><text x="40" y="42" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="30" font-weight="800" fill="#ffffff" text-anchor="middle" dominant-baseline="central">G</text></svg></span><span class="gl-brand__text">Glcss.dev</span></div>
+<div class="gl-canvas"></div>
+<script>
+var DEFAULTS={"image":"","colorBack":"#00000000","colorShadow":"#000000","colorHighlight":"#ffffff","shadows":0.25,"highlights":0.1,"size":0.5,"angle":0,"distortionShape":"prism","distortion":0.5,"shift":0,"stretch":0,"blur":0,"edges":0.25,"marginLeft":0,"marginRight":0,"marginTop":0,"marginBottom":0,"grainMixer":0,"grainOverlay":0,"scale":1,"rotation":0,"originX":0.5,"originY":0.5,"xOffset":0,"yOffset":0,"fit":"cover","shape":"lines"};var createFlutedGlass=function createFlutedGlass(canvas, container, rawParams) {
+  if (!canvas || !container) return null;
+  const settings = Object.assign({}, DEFAULTS, rawParams || {});
+
+  const VERTEX = `#version 300 es
+precision highp float;
+uniform vec2 u_resolution;
+uniform float u_pixelRatio;
+uniform float u_fit;
+uniform float u_scale;
+uniform float u_rotation;
+uniform float u_offsetX;
+uniform float u_offsetY;
+uniform float u_originX;
+uniform float u_originY;
+uniform float u_worldWidth;
+uniform float u_worldHeight;
+uniform float u_imageAspectRatio;
+out vec2 v_imageUV;
+void main() {
+  vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));
+  vec2 clip = p * 2.0 - 1.0;
+  gl_Position = vec4(clip, 0.0, 1.0);
+  float aspect = max(u_imageAspectRatio, 0.0001);
+  float worldW = u_worldWidth > 0.0 ? u_worldWidth : aspect;
+  float worldH = u_worldHeight > 0.0 ? u_worldHeight : 1.0;
+  float worldAspect = worldW / max(worldH, 0.0001);
+  float canvasAspect = u_resolution.x / max(u_resolution.y, 1.0);
+  vec2 scale = vec2(1.0);
+  if (u_fit < 0.5) {
+    scale = vec2(1.0);
+  } else if (u_fit < 1.5) {
+    scale = canvasAspect > worldAspect ? vec2(worldAspect / canvasAspect, 1.0) : vec2(1.0, canvasAspect / worldAspect);
+  } else {
+    scale = canvasAspect > worldAspect ? vec2(1.0, canvasAspect / worldAspect) : vec2(worldAspect / canvasAspect, 1.0);
+  }
+  vec2 uv = (clip + 1.0) * 0.5;
+  uv -= vec2(u_originX, u_originY);
+  uv.x *= canvasAspect / max(worldAspect, 0.0001);
+  uv *= scale;
+  uv /= max(u_scale, 0.0001);
+  float a = u_rotation * 3.14159265 / 180.0;
+  uv = mat2(cos(a), -sin(a), sin(a), cos(a)) * uv;
+  uv += vec2(u_offsetX, u_offsetY);
+  uv += vec2(u_originX, u_originY);
+  v_imageUV = uv;
+}`;
+  const FRAGMENT = `#version 300 es
+precision highp float;
+uniform vec2 u_resolution;
+uniform float u_pixelRatio;
+uniform vec4 u_colorBack;
+uniform vec4 u_colorShadow;
+uniform vec4 u_colorHighlight;
+uniform sampler2D u_image;
+uniform float u_imageAspectRatio;
+uniform float u_size;
+uniform float u_shadows;
+uniform float u_angle;
+uniform float u_stretch;
+uniform float u_shape;
+uniform float u_distortion;
+uniform float u_highlights;
+uniform float u_distortionShape;
+uniform float u_shift;
+uniform float u_blur;
+uniform float u_edges;
+uniform float u_marginLeft;
+uniform float u_marginRight;
+uniform float u_marginTop;
+uniform float u_marginBottom;
+uniform float u_grainMixer;
+uniform float u_grainOverlay;
+in vec2 v_imageUV;
+out vec4 fragColor;
+const float PI = 3.14159265359;
+const float TWO_PI = 6.28318530718;
+vec2 rotateVec(vec2 p, float a) { float c = cos(a); float s = sin(a); return vec2(p.x * c - p.y * s, p.x * s + p.y * c); }
+float hash21(vec2 p) { vec3 p3 = fract(vec3(p.xyx) * .1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
+float valueNoise(vec2 st) {
+  vec2 i = floor(st); vec2 f = fract(st);
+  float a = hash21(i); float b = hash21(i + vec2(1.0, 0.0)); float c = hash21(i + vec2(0.0, 1.0)); float d = hash21(i + vec2(1.0, 1.0));
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  float x1 = mix(a, b, u.x); float x2 = mix(c, d, u.x);
+  return mix(x1, x2, u.y);
+}
+float getUvFrame(vec2 uv, float softness) {
+  float aax = 2. * fwidth(uv.x); float aay = 2. * fwidth(uv.y);
+  float left = smoothstep(0., aax + softness, uv.x);
+  float right = 1. - smoothstep(1. - softness - aax, 1., uv.x);
+  float bottom = smoothstep(0., aay + softness, uv.y);
+  float top = 1. - smoothstep(1. - softness - aay, 1., uv.y);
+  return left * right * bottom * top;
+}
+const int MAX_RADIUS = 24;
+vec4 getBlur(sampler2D tex, vec2 uv, vec2 texelSize, vec2 dir, float sigma) {
+  if (sigma <= .5) return texture(tex, uv);
+  int radius = int(min(float(MAX_RADIUS), ceil(3.0 * sigma)));
+  float twoSigma2 = 2.0 * sigma * sigma;
+  float gaussianNorm = 1.0 / sqrt(TWO_PI * sigma * sigma);
+  vec4 sum = texture(tex, uv) * gaussianNorm;
+  float weightSum = gaussianNorm;
+  for (int i = 1; i <= MAX_RADIUS; i++) {
+    if (i > radius) break;
+    float x = float(i);
+    float w = exp(-(x * x) / twoSigma2) * gaussianNorm;
+    vec2 offset = dir * texelSize * x;
+    vec4 s1 = texture(tex, uv + offset);
+    vec4 s2 = texture(tex, uv - offset);
+    sum += (s1 + s2) * w;
+    weightSum += 2.0 * w;
+  }
+  return sum / weightSum;
+}
+vec2 rotateAspect(vec2 p, float a, float aspect) { p.x *= aspect; p = rotateVec(p, a); p.x /= aspect; return p; }
+float smoothFract(float x) {
+  float f = fract(x);
+  float w = min(fwidth(x), 0.15);
+  float edge = abs(f - 0.5) - 0.5;
+  float band = smoothstep(-w, w, edge);
+  return mix(f, 1.0 - f, band);
+}
+void main() {
+  float patternRotation = -u_angle * PI / 180.;
+  float patternSize = mix(200., 5., u_size);
+  vec2 uv = v_imageUV;
+  vec2 uvMask = gl_FragCoord.xy / u_resolution.xy;
+  vec2 sw = vec2(.005);
+  vec4 margins = vec4(u_marginLeft, u_marginTop, u_marginRight, u_marginBottom);
+  float mask =
+    smoothstep(margins[0], margins[0] + sw.x, uvMask.x + sw.x) *
+    smoothstep(margins[2], margins[2] + sw.x, 1.0 - uvMask.x + sw.x) *
+    smoothstep(margins[1], margins[1] + sw.y, uvMask.y + sw.y) *
+    smoothstep(margins[3], margins[3] + sw.y, 1.0 - uvMask.y + sw.y);
+  float maskOuter =
+    smoothstep(margins[0] - sw.x, margins[0], uvMask.x + sw.x) *
+    smoothstep(margins[2] - sw.x, margins[2], 1.0 - uvMask.x + sw.x) *
+    smoothstep(margins[1] - sw.y, margins[1], uvMask.y + sw.y) *
+    smoothstep(margins[3] - sw.y, margins[3], 1.0 - uvMask.y + sw.y);
+  float maskStroke = maskOuter - mask;
+  float maskInner =
+    smoothstep(margins[0] - 2. * sw.x, margins[0], uvMask.x) *
+    smoothstep(margins[2] - 2. * sw.x, margins[2], 1.0 - uvMask.x) *
+    smoothstep(margins[1] - 2. * sw.y, margins[1], uvMask.y) *
+    smoothstep(margins[3] - 2. * sw.y, margins[3], 1.0 - uvMask.y);
+  float maskStrokeInner = maskInner - mask;
+  uv -= .5;
+  uv *= patternSize;
+  uv = rotateAspect(uv, patternRotation, u_imageAspectRatio);
+  float curve = 0.;
+  float patternY = uv.y / u_imageAspectRatio;
+  if (u_shape > 4.5) {
+    curve = .5 + .5 * sin(.5 * PI * uv.x) * cos(.5 * PI * patternY);
+  } else if (u_shape > 3.5) {
+    curve = 10. * abs(fract(.1 * patternY) - .5);
+  } else if (u_shape > 2.5) {
+    curve = 4. * sin(.23 * patternY);
+  } else if (u_shape > 1.5) {
+    curve = .5 + .5 * sin(.5 * uv.x) * sin(1.7 * uv.x);
+  }
+  vec2 UvToFract = uv + curve;
+  vec2 fractOrigUV = fract(uv);
+  vec2 floorOrigUV = floor(uv);
+  float x = smoothFract(UvToFract.x);
+  float xNonSmooth = fract(UvToFract.x) + .0001;
+  float highlightsWidth = 2. * max(.001, fwidth(UvToFract.x));
+  highlightsWidth += 2. * maskStrokeInner;
+  float highlights = smoothstep(0., highlightsWidth, xNonSmooth);
+  highlights *= smoothstep(1., 1. - highlightsWidth, xNonSmooth);
+  highlights = 1. - highlights;
+  highlights *= u_highlights;
+  highlights = clamp(highlights, 0., 1.);
+  highlights *= mask;
+  float shadows = pow(x, 1.3);
+  float distortion = 0.;
+  float fadeX = 1.;
+  float frameFade = 0.;
+  float aa = fwidth(xNonSmooth);
+  aa = max(aa, fwidth(uv.x));
+  aa = max(aa, fwidth(UvToFract.x));
+  aa = max(aa, .0001);
+  if (u_distortionShape == 1.) {
+    distortion = -pow(1.5 * x, 3.);
+    distortion += (.5 - u_shift);
+    frameFade = pow(1.5 * x, 3.);
+    aa = max(.2, aa);
+    aa += mix(.2, 0., u_size);
+    fadeX = smoothstep(0., aa, xNonSmooth) * smoothstep(1., 1. - aa, xNonSmooth);
+    distortion = mix(.5, distortion, fadeX);
+  } else if (u_distortionShape == 2.) {
+    distortion = 2. * pow(x, 2.);
+    distortion -= (.5 + u_shift);
+    frameFade = pow(abs(x - .5), 4.);
+    aa = max(.2, aa);
+    aa += mix(.2, 0., u_size);
+    fadeX = smoothstep(0., aa, xNonSmooth) * smoothstep(1., 1. - aa, xNonSmooth);
+    distortion = mix(.5, distortion, fadeX);
+    frameFade = mix(1., frameFade, .5 * fadeX);
+  } else if (u_distortionShape == 3.) {
+    distortion = pow(2. * (xNonSmooth - .5), 6.);
+    distortion -= .25;
+    distortion -= u_shift;
+    frameFade = 1. - 2. * pow(abs(x - .4), 2.);
+    aa = .15;
+    aa += mix(.1, 0., u_size);
+    fadeX = smoothstep(0., aa, xNonSmooth) * smoothstep(1., 1. - aa, xNonSmooth);
+    frameFade = mix(1., frameFade, fadeX);
+  } else if (u_distortionShape == 4.) {
+    x = xNonSmooth;
+    distortion = sin((x + .25) * TWO_PI);
+    shadows = .5 + .5 * asin(distortion) / (.5 * PI);
+    distortion *= .5;
+    distortion -= u_shift;
+    frameFade = .5 + .5 * sin(x * TWO_PI);
+  } else if (u_distortionShape == 5.) {
+    distortion -= pow(abs(x), .2) * x;
+    distortion += .33;
+    distortion -= 3. * u_shift;
+    distortion *= .33;
+    frameFade = .3 * (smoothstep(.0, 1., x));
+    shadows = pow(x, 2.5);
+    aa = max(.1, aa);
+    aa += mix(.1, 0., u_size);
+    fadeX = smoothstep(0., aa, xNonSmooth) * smoothstep(1., 1. - aa, xNonSmooth);
+    distortion *= fadeX;
+  }
+  vec2 dudx = dFdx(v_imageUV);
+  vec2 dudy = dFdy(v_imageUV);
+  vec2 grainUV = v_imageUV - .5;
+  grainUV *= (.8 / vec2(length(dudx), length(dudy)));
+  grainUV += .5;
+  if (u_grainMixer > 0.) {
+    float grain = valueNoise(grainUV);
+    grain = smoothstep(.4, .7, grain);
+    grain *= u_grainMixer;
+    distortion = mix(distortion, 0., grain);
+  }
+  shadows = min(shadows, 1.);
+  shadows += maskStrokeInner;
+  shadows *= mask;
+  shadows = min(shadows, 1.);
+  shadows *= pow(u_shadows, 2.);
+  shadows = clamp(shadows, 0., 1.);
+  distortion *= 3. * u_distortion;
+  frameFade *= u_distortion;
+  fractOrigUV.x += distortion;
+  floorOrigUV = rotateAspect(floorOrigUV, -patternRotation, u_imageAspectRatio);
+  fractOrigUV = rotateAspect(fractOrigUV, -patternRotation, u_imageAspectRatio);
+  uv = (floorOrigUV + fractOrigUV) / patternSize;
+  uv += pow(maskStroke, 4.);
+  uv += vec2(.5);
+  uv = mix(v_imageUV, uv, smoothstep(0., .7, mask));
+  float blur = mix(0., 20., u_blur) * u_pixelRatio;
+  blur = mix(0., blur, smoothstep(.5, 1., mask));
+  float edgeDistortion = mix(.0, .04, u_edges);
+  edgeDistortion += .06 * frameFade * u_edges;
+  edgeDistortion *= mask;
+  float frame = getUvFrame(uv, edgeDistortion);
+  float stretch = 1. - smoothstep(0., .5, xNonSmooth) * smoothstep(1., 1. - .5, xNonSmooth);
+  stretch = pow(stretch, 2.);
+  stretch *= mask;
+  stretch *= getUvFrame(uv, .1 + .05 * mask * frameFade);
+  uv.y = mix(uv.y, .5, u_stretch * stretch);
+  vec4 image = getBlur(u_image, uv, 1. / u_resolution, vec2(0., 1.), blur);
+  vec4 backColor = u_colorBack;
+  backColor.rgb *= backColor.a;
+  vec4 highlightColor = u_colorHighlight;
+  highlightColor.rgb *= highlightColor.a;
+  vec4 shadowColor = u_colorShadow;
+  vec3 color = highlightColor.rgb * highlights;
+  float opacity = highlightColor.a * highlights;
+  shadows = mix(shadows * shadowColor.a, 0., highlights);
+  color = mix(color, shadowColor.rgb * shadowColor.a, .5 * shadows);
+  color += .5 * pow(shadows, .5) * shadowColor.rgb;
+  opacity += shadows;
+  color = clamp(color, vec3(0.), vec3(1.));
+  opacity = clamp(opacity, 0., 1.);
+  color += image.rgb * (1. - opacity) * frame;
+  opacity += image.a * (1. - opacity) * frame;
+  color += backColor.rgb * (1. - opacity);
+  opacity += backColor.a * (1. - opacity);
+  if (u_grainOverlay > 0.) {
+    float grainOverlay = valueNoise(rotateVec(grainUV, 1.) + vec2(3.));
+    grainOverlay = mix(grainOverlay, valueNoise(rotateVec(grainUV, 2.) + vec2(-1.)), .5);
+    grainOverlay = pow(grainOverlay, 1.3);
+    float grainOverlayV = grainOverlay * 2. - 1.;
+    vec3 grainOverlayColor = vec3(step(0., grainOverlayV));
+    float grainOverlayStrength = u_grainOverlay * abs(grainOverlayV);
+    grainOverlayStrength = pow(grainOverlayStrength, .8);
+    grainOverlayStrength *= mask;
+    color = mix(color, grainOverlayColor, .35 * grainOverlayStrength);
+    opacity += .5 * grainOverlayStrength;
+  }
+  opacity = clamp(opacity, 0., 1.);
+  fragColor = vec4(color, opacity);
+}`;
+  const UNIFORMS = ['u_resolution', 'u_pixelRatio', 'u_colorBack', 'u_colorShadow', 'u_colorHighlight', 'u_image', 'u_imageAspectRatio', 'u_size', 'u_shadows', 'u_angle', 'u_stretch', 'u_shape', 'u_distortion', 'u_highlights', 'u_distortionShape', 'u_shift', 'u_blur', 'u_edges', 'u_marginLeft', 'u_marginRight', 'u_marginTop', 'u_marginBottom', 'u_grainMixer', 'u_grainOverlay', 'u_fit', 'u_scale', 'u_rotation', 'u_offsetX', 'u_offsetY', 'u_originX', 'u_originY', 'u_worldWidth', 'u_worldHeight'];
+
+  function clampN(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function compileShader(context, type, source) {
+    const shader = context.createShader(type);
+    if (!shader) return null;
+    context.shaderSource(shader, source);
+    context.compileShader(shader);
+    if (context.getShaderParameter(shader, context.COMPILE_STATUS)) return shader;
+    console.error('[fluted-glass] 着色器编译失败：', context.getShaderInfoLog(shader));
+    context.deleteShader(shader);
+    return null;
+  }
+  function linkProgram(context) {
+    const vs = compileShader(context, context.VERTEX_SHADER, VERTEX);
+    const fs = compileShader(context, context.FRAGMENT_SHADER, FRAGMENT);
+    if (!vs || !fs) { if (vs) context.deleteShader(vs); if (fs) context.deleteShader(fs); return null; }
+    const program = context.createProgram();
+    context.attachShader(program, vs); context.attachShader(program, fs);
+    context.linkProgram(program); context.deleteShader(vs); context.deleteShader(fs);
+    if (!context.getProgramParameter(program, context.LINK_STATUS)) {
+      console.error('[fluted-glass] 程序链接失败：', context.getProgramInfoLog(program));
+      context.deleteProgram(program);
+      return null;
+    }
+    const uniforms = {};
+    for (const name of UNIFORMS) uniforms[name] = context.getUniformLocation(program, name);
+    return { program, uniforms };
+  }
+  function parseColor(input) {
+    if (!probeContext || !input) return [0, 0, 0, 1];
+    const css = /^[0-9a-f]{3,8}$/i.test(input) ? '#' + input : input;
+    probeContext.clearRect(0, 0, 1, 1);
+    probeContext.fillStyle = '#000000';
+    probeContext.fillStyle = css;
+    probeContext.fillRect(0, 0, 1, 1);
+    const data = probeContext.getImageData(0, 0, 1, 1).data;
+    return [data[0] / 255, data[1] / 255, data[2] / 255, data[3] / 255];
+  }
+
+  const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: true, powerPreference: 'default' });
+  if (!gl) { console.warn('[fluted-glass] 当前浏览器不支持 WebGL2。'); return null; }
+  const surface = linkProgram(gl);
+  if (!surface) return null;
+  const vao = gl.createVertexArray();
+  const probe = document.createElement('canvas');
+  probe.width = 1; probe.height = 1;
+  const probeContext = probe.getContext('2d', { willReadFrequently: true });
+  const imageTexture = gl.createTexture();
+  const imageState = { width: 1, height: 1, loaded: false, src: '' };
+
+  function placeholder() {
+    gl.bindTexture(gl.TEXTURE_2D, imageTexture);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 0]));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    imageState.loaded = false; imageState.width = 1; imageState.height = 1;
+  }
+  function uploadImage(source) {
+    if (!source) return;
+    if (imageState.src === source && imageState.loaded) return;
+    imageState.src = source;
+    const image = new Image();
+    image.crossOrigin = 'anonymous';
+    image.onload = function () {
+      try {
+        gl.bindTexture(gl.TEXTURE_2D, imageTexture);
+        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);   /* WebGL 纹理自下而上:必须翻转,否则图片上下颠倒(全站 WebGL 图片上传统一此写法,= photo-filter/_paper) */
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+        gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        imageState.loaded = true;
+        imageState.width = image.naturalWidth || image.width || 1;
+        imageState.height = image.naturalHeight || image.height || 1;
+      } catch (e) {
+        /* file:// 直开时浏览器禁止本地图片进入 WebGL 纹理 → 回退占位，画面仍渲染条纹光影（2026-12-25） */
+        console.warn('[fluted-glass] 纹理上传受限（常见于 file:// 直开）：', e && e.message);
+        placeholder();
+        imageState.loaded = true; imageState.width = 1; imageState.height = 1;
+      }
+      resize(); render();
+    };
+    image.onerror = function () {
+      console.warn('[fluted-glass] 图片加载失败：', source);
+      gl.bindTexture(gl.TEXTURE_2D, imageTexture);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([120, 120, 120, 255]));
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      imageState.loaded = true; imageState.width = 1; imageState.height = 1;
+      render();
+    };
+    image.src = source;
+  }
+  placeholder();
+
+  const state = { width: 1, height: 1, ratio: 1 };
+  let raf = 0, last = 0, visible = true, destroyed = false;
+
+  function resize() {
+    if (destroyed) return;
+    const width = Math.max(1, container.clientWidth);
+    const height = Math.max(1, container.clientHeight);
+    const base = Math.min(window.devicePixelRatio || 1, 2);
+    const pw = Math.max(1, Math.round(width * base));
+    const ph = Math.max(1, Math.round(height * base));
+    if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; }
+    state.width = width; state.height = height; state.ratio = ph / height;
+    render();
+  }
+  function render() {
+    if (destroyed) return;
+    const s = settings;
+    const u = surface.uniforms;
+    const back = parseColor(s.colorBack), shadow = parseColor(s.colorShadow), highlight = parseColor(s.colorHighlight);
+    const imageAspect = imageState.height > 0 ? imageState.width / imageState.height : 1;
+    const offsetX = clampN(Number(s.xOffset) / 500, -1, 1), offsetY = clampN(Number(s.yOffset) / 500, -1, 1);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.useProgram(surface.program); gl.bindVertexArray(vao);
+    gl.uniform2f(u.u_resolution, canvas.width, canvas.height);
+    gl.uniform1f(u.u_pixelRatio, state.ratio);
+    gl.uniform4f(u.u_colorBack, back[0], back[1], back[2], back[3]);
+    gl.uniform4f(u.u_colorShadow, shadow[0], shadow[1], shadow[2], shadow[3]);
+    gl.uniform4f(u.u_colorHighlight, highlight[0], highlight[1], highlight[2], highlight[3]);
+    gl.uniform1f(u.u_imageAspectRatio, imageAspect);
+    gl.uniform1f(u.u_size, Number(s.size));
+    gl.uniform1f(u.u_shadows, Number(s.shadows));
+    gl.uniform1f(u.u_angle, Number(s.angle));
+    gl.uniform1f(u.u_stretch, Number(s.stretch));
+    gl.uniform1f(u.u_shape, shapeToNumber(s.shape));
+    gl.uniform1f(u.u_distortion, Number(s.distortion));
+    gl.uniform1f(u.u_highlights, Number(s.highlights));
+    gl.uniform1f(u.u_distortionShape, distortionToNumber(s.distortionShape));
+    gl.uniform1f(u.u_shift, Number(s.shift));
+    gl.uniform1f(u.u_blur, Number(s.blur));
+    gl.uniform1f(u.u_edges, Number(s.edges));
+    gl.uniform1f(u.u_marginLeft, Number(s.marginLeft));
+    gl.uniform1f(u.u_marginRight, Number(s.marginRight));
+    gl.uniform1f(u.u_marginTop, Number(s.marginTop));
+    gl.uniform1f(u.u_marginBottom, Number(s.marginBottom));
+    gl.uniform1f(u.u_grainMixer, Number(s.grainMixer));
+    gl.uniform1f(u.u_grainOverlay, Number(s.grainOverlay));
+    gl.uniform1f(u.u_fit, fitToNumber(s.fit));
+    gl.uniform1f(u.u_scale, Number(s.scale));
+    gl.uniform1f(u.u_rotation, Number(s.rotation));
+    gl.uniform1f(u.u_offsetX, offsetX);
+    gl.uniform1f(u.u_offsetY, offsetY);
+    gl.uniform1f(u.u_originX, Number(s.originX));
+    gl.uniform1f(u.u_originY, Number(s.originY));
+    gl.uniform1f(u.u_worldWidth, imageAspect);
+    gl.uniform1f(u.u_worldHeight, 1);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, imageTexture);
+    gl.uniform1i(u.u_image, 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.bindVertexArray(null);
+  }
+  function shapeToNumber(v) { return { lines: 1, linesIrregular: 2, wave: 3, zigzag: 4, pattern: 5 }[v] || 1; }
+  function distortionToNumber(v) { return { prism: 1, lens: 2, contour: 3, cascade: 4, flat: 5 }[v] || 1; }
+  function fitToNumber(v) { const m = { none: 0, contain: 1, cover: 2 }; return m[v] !== undefined ? m[v] : 2; }
+  function onVisibility() { last = 0; wake(); }
+  function frame(now) {
+    raf = 0;
+    if (!visible || document.hidden || destroyed) return;
+    last = now;
+    render();
+    last = 0;
+  }
+  function wake() {
+    if (!raf && visible && !document.hidden && !destroyed) raf = window.requestAnimationFrame(frame);
+  }
+  let resizeObserver = null, intersection = null;
+  if (typeof window.ResizeObserver === 'function') { resizeObserver = new window.ResizeObserver(resize); resizeObserver.observe(container); } else { window.addEventListener('resize', resize); }
+  if (typeof window.IntersectionObserver === 'function') {
+    intersection = new window.IntersectionObserver(function (entries) { visible = entries.some(function (e) { return e.isIntersecting; }); if (visible) { last = 0; wake(); } }, { threshold: 0 });
+    intersection.observe(container);
+  }
+  document.addEventListener('visibilitychange', onVisibility);
+  resize();
+  uploadImage(settings.image);
+  wake();
+
+  return {
+    setParams: function (patch) {
+      if (!patch || destroyed) return;
+      Object.keys(patch).forEach(function (key) { if (key in DEFAULTS && patch[key] !== undefined && patch[key] !== null) settings[key] = patch[key]; });
+      if ('image' in patch) uploadImage(settings.image);
+      render(); wake();
+    },
+    prepareSnapshot: function () { render(); },
+    restoreSnapshot: function () { wake(); },
+    destroy: function () {
+      if (destroyed) return;
+      destroyed = true;
+      if (raf) window.cancelAnimationFrame(raf); raf = 0;
+      if (resizeObserver) resizeObserver.disconnect();
+      if (intersection) intersection.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+      if (gl) {
+        gl.deleteTexture(imageTexture); gl.deleteVertexArray(vao); gl.deleteProgram(surface.program);
+        if (!canvas.isConnected && gl.getExtension('WEBGL_lose_context')) gl.getExtension('WEBGL_lose_context').loseContext();
+      }
+    }
+  };
+}
+var el=document.querySelector('.gl-canvas');var cv=document.createElement('canvas');cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block';el.appendChild(cv);var fg=createFlutedGlass(cv,el,{"colorBack":"#00000000","colorShadow":"#000000","colorHighlight":"#ffffff","shadows":0.25,"highlights":0.1,"size":0.5,"angle":0,"shape":"lines","distortionShape":"prism","distortion":0.5,"shift":0,"stretch":0,"blur":0,"edges":0.25,"marginLeft":0,"marginRight":0,"marginTop":0,"marginBottom":0,"grainMixer":0,"grainOverlay":0,"scale":1,"rotation":0,"originX":0.5,"originY":0.5,"xOffset":0,"yOffset":0,"fit":"cover","image":"../../images/nature/fluted-glass/1.webp"});window.addEventListener('resize',function(){fg.setParams({});});
+if(location.protocol==='file:'){var d=document.createElement('div');d.style.cssText='position:fixed;left:12px;bottom:12px;z-index:99;background:#1a1d24;color:#ffd666;font:13px/1.6 sans-serif;padding:10px 14px;border-radius:8px;max-width:430px';d.textContent='提示：file:// 直开时浏览器禁止本地图片进入 WebGL 纹理（画面空/暗属正常）。请用本地服务器打开本文件，或在控制台上传图片（上传图不受限）。';document.body.appendChild(d);}
+</script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+{
+  "updated": 1798529055385,
+  "repos": [
+    {
+      "owner": "XG-STUDIO-Dev",
+      "name": "Void-Craft-Launcher--VCL",
+      "stars": 18,
+      "private": false,
+      "archived": false,
+      "fork": false,
+      "branch": "NativeEdition",
+      "pushed": "2026-12-27T10:16:17Z",
+      "description": "A Minecraft Launcher | QQ Group: 903815517",
+      "language": "C++",
+      "license": "AGPL-3.0",
+      "forks": 0,
+      "modified": "2026-12-26T14:18:13Z",
+      "samples": [
+        [
+          1798529055385,
+          18
+        ]
+      ]
+    },
+    {
+      "owner": "XG-STUDIO-Dev",
+      "name": "XGStudio-cpp-UI",
+      "stars": 7,
+      "private": false,
+      "archived": false,
+      "fork": false,
+      "branch": "main",
+      "pushed": "2026-12-03T12:45:02Z",
+      "description": "A UI library built with Direct2D and C++17.",
+      "language": "C++",
+      "license": "Apache-2.0",
+      "forks": 0,
+      "modified": "2026-12-26T14:16:40Z",
+      "samples": [
+        [
+          1798529055385,
+          7
+        ]
+      ]
+    },
+    {
+      "owner": "XG-STUDIO-Dev",
+      "name": "XGStudio-cpp-Core",
+      "stars": 6,
+      "private": false,
+      "archived": false,
+      "fork": false,
+      "branch": "main",
+      "pushed": "2026-12-19T04:13:13Z",
+      "description": "A general-purpose component library written in C++.",
+      "language": "C++",
+      "license": "Apache-2.0",
+      "forks": 0,
+      "modified": "2026-12-28T14:33:48Z",
+      "samples": [
+        [
+          1798529055385,
+          6
+        ]
+      ]
+    },
+    {
+      "owner": "XG-STUDIO-Dev",
+      "name": "XG-STUDIO-DOCS",
+      "stars": 3,
+      "private": false,
+      "archived": false,
+      "fork": false,
+      "branch": "main",
+      "pushed": "2026-12-17T04:59:40Z",
+      "description": "Official documentation lookup for XG STUDIO. | XG STUDIO的官方文档查询",
+      "language": null,
+      "license": "Apache-2.0",
+      "forks": 0,
+      "modified": "2026-12-26T14:16:08Z",
+      "samples": [
+        [
+          1798529055385,
+          3
+        ]
+      ]
+    },
+    {
+      "owner": "XG-STUDIO-Dev",
+      "name": "XGStudio-cpp-UI-Pro",
+      "stars": 6,
+      "private": false,
+      "archived": false,
+      "fork": false,
+      "branch": "main",
+      "pushed": "2026-12-27T11:55:59Z",
+      "description": "A Direct3D11 + C++17 UI library. The next-gen rewrite of XGStudio-cpp-UI.",
+      "language": "C++",
+      "license": "Apache-2.0",
+      "forks": 0,
+      "modified": "2026-12-28T14:33:55Z",
+      "samples": [
+        [
+          1798529055385,
+          6
+        ]
+      ]
+    },
+    {
+      "owner": "XG-STUDIO-Dev",
+      "name": "fluent-core",
+      "stars": 4,
+      "private": false,
+      "archived": false,
+      "fork": false,
+      "branch": "master",
+      "pushed": "2026-12-27T11:39:23Z",
+      "description": "Fluent2's native web UI library.",
+      "language": "TypeScript",
+      "license": "MIT",
+      "forks": 0,
+      "modified": "2026-12-28T14:34:00Z",
+      "samples": [
+        [
+          1798529055385,
+          4
+        ]
+      ]
+    }
+  ],
+  "paths": {
+    "XG-STUDIO-Dev/Void-Craft-Launcher--VCL": "Void-Craft-Launcher--VCL",
+    "XG-STUDIO-Dev/XGStudio-cpp-UI": "XGStudio-cpp-UI",
+    "XG-STUDIO-Dev/XGStudio-cpp-Core": "XGStudio-cpp-Core",
+    "XG-STUDIO-Dev/XG-STUDIO-DOCS": "XG-STUDIO-DOCS",
+    "XG-STUDIO-Dev/XGStudio-cpp-UI-Pro": "XGStudio-cpp-UI-Pro",
+    "XG-STUDIO-Dev/fluent-core": "fluent-core"
+  },
+  "members": []
+}

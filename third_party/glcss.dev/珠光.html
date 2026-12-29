@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>glcss · 珠光 Hero</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{height:100%}
+body{position:relative;background:#101014}
+.gl-canvas{position:absolute;inset:0;overflow:hidden;background:#ffffff;color:#fff;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;container-type:inline-size}.iridescence-root{position:absolute;inset:0}.gl-canvascanvas{position:absolute;inset:0;width:100%;height:100%;display:block}.gl-content{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:clamp(16px,6%,48px) clamp(16px,5%,32px);box-sizing:border-box;pointer-events:none}.gl-content__actions,.gl-content__btn{pointer-events:auto}
+.gl-content__title{margin:0px 0px 14px 0px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;font-size:clamp(20px, 5cqw, 56px);line-height:1.08;letter-spacing:-1px;font-weight:700;color:#ffffff;width:100%;text-align:center;overflow-wrap:break-word;display:block}
+.gl-content__desc{margin:0px 0px 24px 0px;max-width:54ch;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;font-size:clamp(11px, 4.08cqw, 17px);font-weight:400;letter-spacing:0px;line-height:1.6;color:rgba(248,250,252,0.76);text-align:center;display:block}
+.gl-content__desc{align-self:center}.gl-content__badge{display:inline-flex;align-items:center;width:fit-content;padding:6px 14px;border-radius:999px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;font-size:clamp(9px, 3.12cqw, 12px);font-weight:600;letter-spacing:0px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#ffffff;margin:0px 0px 18px 0px}
+.gl-content__badge{align-self:center}
+.gl-content__actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-self:center;margin:0px 0px 0px 0px}
+.gl-content__actions,.gl-content__btn{pointer-events:auto}
+.gl-content__btn:nth-of-type(1){display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1;width:auto;height:auto;padding:0.643em 1.214em 0.643em 1.214em;margin:0px 0px 0px 0px;border-radius:10px;background:#ffffff;color:#0f172a;border:0 none;opacity:1;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;font-size:clamp(11px, 4.48cqw, 14px);font-weight:400;letter-spacing:0px;text-decoration:none;cursor:pointer;white-space:nowrap;box-sizing:border-box;transition:transform .2s ease, box-shadow .2s ease, filter .2s ease, background .2s ease, color .2s ease}
+.gl-content__btn:nth-of-type(2){display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1;width:auto;height:auto;padding:0.643em 1.214em 0.643em 1.214em;margin:0px 0px 0px 0px;border-radius:10px;background:#0d0f14;color:#ffffff;border:0 none;opacity:1;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;font-size:clamp(11px, 4.48cqw, 14px);font-weight:400;letter-spacing:0px;text-decoration:none;cursor:pointer;white-space:nowrap;box-sizing:border-box;transition:transform .2s ease, box-shadow .2s ease, filter .2s ease, background .2s ease, color .2s ease}
+@keyframes glBtnShine{0%{background-position:120% 0}100%{background-position:-120% 0}}.gl-content__btn:last-of-type:hover{background-image:linear-gradient(45deg,transparent 40%,rgba(255,255,255,50) 50%,transparent 60%)!important;background-size:250% 100%!important;background-position:120% 0;animation:glBtnShine 0.8s linear infinite}.gl-content__btn:last-of-type:active{transform:translateY(0) scale(.97)}
+.gl-content__btn:active{transform:scale(0.9)}
+gl-canvas{position:fixed;inset:0;width:100vw;height:100vh}
+</style>
+<style>.gl-brand{position:fixed;top:16px;left:16px;z-index:9999;display:flex;align-items:center;gap:8px;pointer-events:none;user-select:none;line-height:1}.gl-brand__mark{display:inline-flex;height:32px;width:32px;flex:0 0 auto}.gl-brand__mark img{height:100%;width:auto;display:block}.gl-brand__mark svg{height:100%;width:100%;display:block}.gl-brand__text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;font-weight:800;letter-spacing:-.3px;color:#ffffff;white-space:nowrap}</style></head>
+<body><div class="gl-brand"><span class="gl-brand__mark"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="10" y="10" width="60" height="60" rx="8" fill="none" stroke="#10B981" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="150 90"><animate attributeName="stroke-dashoffset" from="0" to="240" dur="3s" repeatCount="indefinite"/></rect><circle r="4.5" fill="#ffffff"><animateMotion dur="3s" repeatCount="indefinite" path="M10 40 L40 70 L70 40 L40 10 Z"/></circle><text x="40" y="42" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="30" font-weight="800" fill="#ffffff" text-anchor="middle" dominant-baseline="central">G</text></svg></span><span class="gl-brand__text">Glcss.dev</span></div>
+<div class="gl-canvas"><div class="gl-content">
+  <span class="gl-content__badge">WebGL · Iridescence</span>
+  <h1 class="gl-content__title">Light that changes as you move</h1>
+  <p class="gl-content__desc">A WebGL iridescence engine — pearlescent color shifts with your viewing angle, stirred by your cursor and swirled on click. Zero dependencies, single-file export.</p>
+  <div class="gl-content__actions">
+    <a class="gl-content__btn" href="#start" data-click="" data-pcolors="[]" data-spread="120">Get Started</a>
+    <a class="gl-content__btn" href="#start" data-click="" data-pcolors="[]" data-spread="120">View Docs</a>
+  </div></div></div>
+<script>
+var iridescenceEngine=function iridescenceEngine(global) {
+
+const VERTEX = `#version 300 es
+in vec2 aPosition;
+out vec2 vUv;
+void main() {
+  vUv = aPosition * 0.5 + 0.5;
+  gl_Position = vec4(aPosition, 0.0, 1.0);
+}`;
+
+const FRAGMENT = `#version 300 es
+precision highp float;
+uniform vec2 uResolution;
+uniform float uTime;
+uniform vec3 uColor;
+uniform vec2 uMouse;
+uniform float uAmplitude;
+uniform float uScale;
+uniform float uRotation;
+uniform int uDetail;
+uniform float uWarp;
+uniform float uHue;
+uniform float uSaturation;
+uniform float uBrightness;
+uniform float uContrast;
+uniform float uGrain;
+uniform float uSeed;
+uniform float uFade;
+uniform float uOpacity;
+uniform sampler2D uField;
+uniform float uStir;
+uniform vec3 uPointer;
+uniform float uSheen;
+uniform vec4 uSwirls[6];
+in vec2 vUv;
+out vec4 outColor;
+
+vec3 hueRotate(vec3 c, float angle) {
+  const vec3 k = vec3(0.57735027);
+  float ca = cos(angle);
+  return c * ca + cross(k, c) * sin(angle) + k * dot(k, c) * (1.0 - ca);
+}
+
+float smootherstep(float edge, float x) {
+  float t = clamp(x / edge, 0.0, 1.0);
+  return t * t * t * (t * (t * 6.0 - 15.0) + 10.0);
+}
+
+float hash(vec2 p) {
+  p = fract(p * vec2(443.897, 441.423));
+  p += dot(p, p.yx + 19.19);
+  return fract((p.x + p.y) * p.x);
+}
+
+void main() {
+  float mr = min(uResolution.x, uResolution.y);
+  vec2 aspect = uResolution / mr;
+  vec2 st = vUv - texture(uField, vUv).rg * uStir;
+
+  for (int k = 0; k < 6; k++) {
+    vec4 swirl = uSwirls[k];
+    if (swirl.w == 0.0) continue;
+    vec2 delta = (st - swirl.xy) * aspect;
+    float angle = swirl.w * exp(-dot(delta, delta) / (swirl.z * swirl.z));
+    float ca = cos(angle);
+    float sa = sin(angle);
+    st = swirl.xy + vec2(ca * delta.x - sa * delta.y, sa * delta.x + ca * delta.y) / aspect;
+  }
+
+  vec2 uv = (st * 2.0 - 1.0) * aspect;
+  float c = cos(uRotation);
+  float s = sin(uRotation);
+  uv = mat2(c, -s, s, c) * uv / uScale;
+  uv += (uMouse - vec2(0.5)) * uAmplitude;
+
+  float d = -uTime * 0.5;
+  float a = 0.0;
+  for (int i = 0; i < 24; i++) {
+    if (i >= uDetail) break;
+    float fi = float(i);
+    a += cos(fi - d - a * uv.x * uWarp);
+    d += sin(uv.y * fi + a);
+  }
+  d += uTime * 0.5;
+  vec3 col = vec3(cos(uv * vec2(d, a)) * 0.6 + 0.4, cos(a + d) * 0.5 + 0.5);
+  col = cos(col * cos(vec3(d, a, 2.5)) * 0.5 + 0.5) * uColor;
+
+  vec2 toPointer = (vUv - uPointer.xy) * aspect;
+  col += col * uPointer.z * uSheen * 0.8 * exp(-dot(toPointer, toPointer) / 0.09);
+
+  col = hueRotate(col, uHue);
+  float luma = dot(col, vec3(0.2126, 0.7152, 0.0722));
+  col = mix(vec3(luma), col, uSaturation);
+  col = (col - 0.5) * uContrast + 0.5;
+  col *= uBrightness;
+  col += (hash(gl_FragCoord.xy + uSeed) - 0.5) * uGrain * 0.12;
+  col = clamp(col, 0.0, 1.0);
+
+  float alpha = uOpacity;
+  if (uFade > 0.0) {
+    vec2 px = vUv * uResolution;
+    float edge = uFade * mr * 0.5;
+    alpha *= smootherstep(edge, px.x) * smootherstep(edge, uResolution.x - px.x);
+    alpha *= smootherstep(edge, px.y) * smootherstep(edge, uResolution.y - px.y);
+  }
+  outColor = vec4(col * alpha, alpha);
+}`;
+
+const DEFAULTS = {
+  preset: 'chrome',
+  color: '#ffffff',
+  hueShift: 0,
+  saturation: 0,
+  brightness: 0.55,
+  contrast: 2.2,
+  speed: 1,
+  scale: 1,
+  detail: 12,
+  warp: 1,
+  rotation: 0,
+  mouseReact: true,
+  amplitude: 0.1,
+  stir: 0.5,
+  sheen: 0.3,
+  clickSwirl: true,
+  grain: 0,
+  fade: 0,
+  opacity: 1,
+  resolution: 1
+};
+
+const CONTROLS = [
+  {
+    key: 'preset',
+    label: '预设',
+    type: 'select',
+    options: [
+      { v: 'classic', t: '经典虹彩' },
+      { v: 'pearl', t: '珍珠贝母' },
+      { v: 'chrome', t: '铬面流光' },
+      { v: 'graphite', t: '石墨暗虹' },
+      { v: 'oil', t: '油彩晕染' }
+    ]
+  },
+  { key: 'color', label: '颜色', type: 'color' },
+  { key: 'hueShift', label: '色相偏移', type: 'range', min: 0, max: 360, step: 1, unit: '°' },
+  { key: 'saturation', label: '饱和度', type: 'range', min: 0, max: 2, step: 0.01 },
+  { key: 'brightness', label: '亮度', type: 'range', min: 0, max: 2, step: 0.01 },
+  { key: 'contrast', label: '对比度', type: 'range', min: 0, max: 3, step: 0.01 },
+  { key: 'speed', label: '速度', type: 'range', min: 0, max: 3, step: 0.05 },
+  { key: 'scale', label: '缩放', type: 'range', min: 0.1, max: 3, step: 0.05 },
+  { key: 'detail', label: '细节', type: 'range', min: 1, max: 24, step: 1 },
+  { key: 'warp', label: '扭曲', type: 'range', min: 0, max: 3, step: 0.05 },
+  { key: 'rotation', label: '旋转', type: 'range', min: -180, max: 180, step: 1, unit: '°' },
+  { key: 'mouseReact', label: '鼠标交互', type: 'toggle' },
+  { key: 'amplitude', label: '幅度', type: 'range', min: 0, max: 0.5, step: 0.01 },
+  { key: 'stir', label: '搅动', type: 'range', min: 0, max: 2, step: 0.01 },
+  { key: 'sheen', label: '光泽', type: 'range', min: 0, max: 1, step: 0.01 },
+  { key: 'clickSwirl', label: '点击漩涡', type: 'toggle' },
+  { key: 'grain', label: '颗粒', type: 'range', min: 0, max: 1, step: 0.01 },
+  { key: 'fade', label: '边缘渐隐', type: 'range', min: 0, max: 1, step: 0.01 },
+  { key: 'opacity', label: '不透明度', type: 'range', min: 0, max: 1, step: 0.01 },
+  { key: 'resolution', label: '渲染分辨率', type: 'range', min: 0.1, max: 2, step: 0.1 }
+];
+
+const PRESETS = {
+  classic: {
+    preset: 'classic',
+    color: '#8099cc',
+    hueShift: 0,
+    saturation: 1,
+    brightness: 1.5,
+    contrast: 1,
+    speed: 1,
+    scale: 1,
+    detail: 8,
+    warp: 1,
+    rotation: 0,
+    mouseReact: true,
+    amplitude: 0.1,
+    stir: 0.5,
+    sheen: 0.3,
+    clickSwirl: true,
+    grain: 0,
+    fade: 0,
+    opacity: 1,
+    resolution: 1
+  },
+  pearl: {
+    preset: 'pearl',
+    color: '#ffffff',
+    hueShift: 0,
+    saturation: 0.55,
+    brightness: 1,
+    contrast: 0.85,
+    speed: 1,
+    scale: 1.4,
+    detail: 8,
+    warp: 1,
+    rotation: 0,
+    mouseReact: true,
+    amplitude: 0.1,
+    stir: 0.5,
+    sheen: 0.3,
+    clickSwirl: true,
+    grain: 0,
+    fade: 0,
+    opacity: 1,
+    resolution: 1
+  },
+  chrome: {
+    preset: 'chrome',
+    color: '#ffffff',
+    hueShift: 0,
+    saturation: 0,
+    brightness: 0.55,
+    contrast: 2.2,
+    speed: 1,
+    scale: 1,
+    detail: 12,
+    warp: 1,
+    rotation: 0,
+    mouseReact: true,
+    amplitude: 0.1,
+    stir: 0.5,
+    sheen: 0.3,
+    clickSwirl: true,
+    grain: 0,
+    fade: 0,
+    opacity: 1,
+    resolution: 1
+  },
+  graphite: {
+    preset: 'graphite',
+    color: '#ffffff',
+    hueShift: 0,
+    saturation: 0,
+    brightness: 0.35,
+    contrast: 3,
+    speed: 1,
+    scale: 0.9,
+    detail: 9,
+    warp: 1,
+    rotation: 0,
+    mouseReact: true,
+    amplitude: 0.1,
+    stir: 0.5,
+    sheen: 0.3,
+    clickSwirl: true,
+    grain: 0,
+    fade: 0,
+    opacity: 1,
+    resolution: 1
+  },
+  oil: {
+    preset: 'oil',
+    color: '#ffffff',
+    hueShift: 0,
+    saturation: 1.4,
+    brightness: 0.35,
+    contrast: 2.2,
+    speed: 1,
+    scale: 1.3,
+    detail: 12,
+    warp: 1,
+    rotation: 0,
+    mouseReact: true,
+    amplitude: 0.1,
+    stir: 0.5,
+    sheen: 0.3,
+    clickSwirl: true,
+    grain: 0,
+    fade: 0,
+    opacity: 1,
+    resolution: 1
+  }
+};
+
+const SHADERS = {
+  vertex: VERTEX,
+  fragment: FRAGMENT
+};
+
+function makeIridescence(canvasArg, container, rawParams, shaders) {
+  const FIELD_COLUMNS = 48;
+  const MAX_SWIRLS = 6;
+  const SWIRL_LIFE = 3.2;
+
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+  const num = (value, fallback) => {
+    if (value === undefined || value === null || value === '') return fallback;
+    const n = parseFloat(value);
+    return Number.isFinite(n) ? n : fallback;
+  };
+
+  const bool = (value, fallback) => {
+    if (value === undefined || value === null) return fallback;
+    if (typeof value === 'boolean') return value;
+    if (typeof value === 'string') {
+      return value === 'true' || value === '1' || value === 'on';
+    }
+    return !!value;
+  };
+
+  const noop = {
+    setParams() {},
+    destroy() {},
+    prepareSnapshot() {},
+    restoreSnapshot() {}
+  };
+
+  if (!container) return noop;
+
+  const root = document.createElement('div');
+  root.className = 'iridescence-root';
+  container.appendChild(root);
+
+  const canvas = canvasArg || document.createElement('canvas');
+  canvas.className = 'iridescence-canvas';
+  canvas.setAttribute('aria-hidden', 'true');
+  root.appendChild(canvas);
+
+  const gl = canvas.getContext('webgl2', {
+    alpha: true,
+    premultipliedAlpha: true,
+    antialias: false,
+    preserveDrawingBuffer: true
+  });
+
+  if (!gl) {
+    return {
+      setParams() {},
+      destroy() {
+        if (root.parentNode) root.parentNode.removeChild(root);
+      },
+      prepareSnapshot() {},
+      restoreSnapshot() {}
+    };
+  }
+
+  const shaderPack = shaders || (typeof SHADERS !== 'undefined' ? SHADERS : null);
+  if (!shaderPack || !shaderPack.vertex || !shaderPack.fragment) {
+    if (root.parentNode) root.parentNode.removeChild(root);
+    return noop;
+  }
+
+  let destroyed = false;
+  let rafId = 0;
+  let lastTime = 0;
+  let visible = true;
+  let contextLost = false;
+  let snapshotActive = false;
+  let debounceTimer = 0;
+
+  let program = null;
+  let vertexShader = null;
+  let fragmentShader = null;
+  let buffer = null;
+  let fieldTexture = null;
+  let uniforms = {};
+  const swirlData = new Float32Array(MAX_SWIRLS * 4);
+
+  const probe = document.createElement('canvas');
+  probe.width = 1;
+  probe.height = 1;
+  const probeCtx = probe.getContext('2d', { willReadFrequently: true });
+
+  const reduce = window.matchMedia
+    ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    : false;
+
+  const pointer = {
+    x: 0.5,
+    y: 0.5,
+    inside: false,
+    tracked: false
+  };
+
+  const state = {
+    width: 1,
+    height: 1,
+    phase: 0,
+    mouse: [0.5, 0.5],
+    presence: 0,
+    color: [1, 1, 1],
+    colorKey: '',
+    cols: 0,
+    rows: 0,
+    field: new Float32Array(0),
+    scratch: new Float32Array(0),
+    fieldActive: false,
+    swirls: [],
+    seed: 0
+  };
+
+  let raw = rawParams && typeof rawParams === 'object'
+    ? Object.assign({}, rawParams)
+    : {};
+
+  let settings = normalizeSettings(raw);
+
+  function normalizeSettings(o) {
+    o = o || {};
+    const preset = (PRESETS && PRESETS[o.preset]) || (PRESETS && PRESETS.chrome) || {};
+    const fallback = DEFAULTS || {};
+    const color = o.color !== undefined
+      ? o.color
+      : (preset.color !== undefined ? preset.color : fallback.color);
+
+    return {
+      preset: o.preset || preset.preset || fallback.preset || 'chrome',
+      color: color,
+      colorKey: Array.isArray(color) ? color.join(',') : String(color),
+      hueShift: num(o.hueShift, num(preset.hueShift, fallback.hueShift)),
+      saturation: Math.max(0, num(o.saturation, num(preset.saturation, fallback.saturation))),
+      brightness: Math.max(0, num(o.brightness, num(preset.brightness, fallback.brightness))),
+      contrast: Math.max(0, num(o.contrast, num(preset.contrast, fallback.contrast))),
+      speed: Math.max(0, num(o.speed, num(preset.speed, fallback.speed))),
+      scale: Math.max(0.05, num(o.scale, num(preset.scale, fallback.scale))),
+      detail: clamp(Math.round(num(o.detail, num(preset.detail, fallback.detail))), 1, 24),
+      warp: num(o.warp, num(preset.warp, fallback.warp)),
+      rotation: num(o.rotation, num(preset.rotation, fallback.rotation)),
+      mouseReact: bool(o.mouseReact, bool(preset.mouseReact, fallback.mouseReact)),
+      amplitude: num(o.amplitude, num(preset.amplitude, fallback.amplitude)),
+      stir: Math.max(0, num(o.stir, num(preset.stir, fallback.stir))),
+      sheen: Math.max(0, num(o.sheen, num(preset.sheen, fallback.sheen))),
+      clickSwirl: bool(o.clickSwirl, bool(preset.clickSwirl, fallback.clickSwirl)),
+      grain: clamp(num(o.grain, num(preset.grain, fallback.grain)), 0, 1),
+      fade: clamp(num(o.fade, num(preset.fade, fallback.fade)), 0, 1),
+      opacity: clamp(num(o.opacity, num(preset.opacity, fallback.opacity)), 0, 1),
+      resolution: clamp(num(o.resolution, num(preset.resolution, fallback.resolution)), 0.1, 2)
+    };
+  }
+
+  function compile(type, source) {
+    const shader = gl.createShader(type);
+    if (!shader) return null;
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return shader;
+    gl.deleteShader(shader);
+    return null;
+  }
+
+  function initGL() {
+    if (!gl || contextLost) return false;
+
+    vertexShader = compile(gl.VERTEX_SHADER, shaderPack.vertex);
+    fragmentShader = compile(gl.FRAGMENT_SHADER, shaderPack.fragment);
+    program = gl.createProgram();
+
+    if (!vertexShader || !fragmentShader || !program) return false;
+
+    gl.attachShader(program, vertexShader);
+    gl.attachShader(program, fragmentShader);
+    gl.linkProgram(program);
+
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return false;
+
+    gl.useProgram(program);
+
+    buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+
+    const position = gl.getAttribLocation(program, 'aPosition');
+    gl.enableVertexAttribArray(position);
+    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+
+    uniforms = {};
+    const names = [
+      'uResolution',
+      'uTime',
+      'uColor',
+      'uMouse',
+      'uAmplitude',
+      'uScale',
+      'uRotation',
+      'uDetail',
+      'uWarp',
+      'uHue',
+      'uSaturation',
+      'uBrightness',
+      'uContrast',
+      'uGrain',
+      'uSeed',
+      'uFade',
+      'uOpacity',
+      'uField',
+      'uStir',
+      'uPointer',
+      'uSheen',
+      'uSwirls'
+    ];
+
+    for (const name of names) {
+      uniforms[name] = gl.getUniformLocation(program, name);
+    }
+
+    fieldTexture = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, fieldTexture);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.uniform1i(uniforms.uField, 0);
+
+    return true;
+  }
+
+  function resolveColor(s) {
+    if (s.colorKey === state.colorKey) return;
+    state.colorKey = s.colorKey;
+
+    if (Array.isArray(s.color)) {
+      state.color = [0, 1, 2].map(i => clamp(Number(s.color[i] ?? 1), 0, 1));
+      return;
+    }
+
+    if (!probeCtx) return;
+
+    probeCtx.clearRect(0, 0, 1, 1);
+    probeCtx.fillStyle = '#ffffff';
+    probeCtx.fillStyle = String(s.color);
+    probeCtx.fillRect(0, 0, 1, 1);
+
+    const data = probeCtx.getImageData(0, 0, 1, 1).data;
+    state.color = [data[0] / 255, data[1] / 255, data[2] / 255];
+  }
+
+  function layoutField() {
+    if (!gl || contextLost) return;
+
+    const cols = FIELD_COLUMNS;
+    const rows = clamp(
+      Math.round((cols * state.height) / Math.max(1, state.width)),
+      6,
+      96
+    );
+
+    if (cols === state.cols && rows === state.rows) return;
+
+    state.cols = cols;
+    state.rows = rows;
+    state.field = new Float32Array(cols * rows * 2);
+    state.scratch = new Float32Array(cols * rows * 2);
+
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, fieldTexture);
+    gl.texImage2D(
+      gl.TEXTURE_2D,
+      0,
+      gl.RG16F,
+      cols,
+      rows,
+      0,
+      gl.RG,
+      gl.FLOAT,
+      state.field
+    );
+  }
+
+  function brush(x, y, dx, dy) {
+    if (!state.field.length) return;
+
+    const { cols, rows, field } = state;
+    const radius = 0.22;
+    const aspect = state.width / Math.max(1, state.height);
+
+    const fromCol = Math.max(0, Math.floor((x - radius / aspect) * cols));
+    const toCol = Math.min(cols - 1, Math.ceil((x + radius / aspect) * cols));
+    const fromRow = Math.max(0, Math.floor((y - radius) * rows));
+    const toRow = Math.min(rows - 1, Math.ceil((y + radius) * rows));
+
+    for (let row = fromRow; row <= toRow; row++) {
+      for (let col = fromCol; col <= toCol; col++) {
+        const ox = ((col + 0.5) / cols - x) * aspect;
+        const oy = (row + 0.5) / rows - y;
+        const t = 1 - (ox * ox + oy * oy) / (radius * radius);
+        if (t <= 0) continue;
+
+        const i = (row * cols + col) * 2;
+        const px = field[i] + dx * t * t * 3.2;
+        const py = field[i + 1] + dy * t * t * 3.2;
+
+        const length = Math.hypot(px, py);
+        const limit = 0.4;
+        const k = length > 0
+          ? (limit * Math.tanh(length / limit)) / length
+          : 0;
+
+        field[i] = px * k;
+        field[i + 1] = py * k;
+      }
+    }
+
+    state.fieldActive = true;
+  }
+
+  function relaxField(dt) {
+    const { cols, rows, field, scratch } = state;
+    if (!cols || !rows) return;
+
+    const decay = Math.exp(-dt * 1.4);
+    let peak = 0;
+
+    for (let row = 0; row < rows; row++) {
+      for (let col = 0; col < cols; col++) {
+        const i = (row * cols + col) * 2;
+        const l = (row * cols + Math.max(0, col - 1)) * 2;
+        const r = (row * cols + Math.min(cols - 1, col + 1)) * 2;
+        const u = (Math.max(0, row - 1) * cols + col) * 2;
+        const b = (Math.min(rows - 1, row + 1) * cols + col) * 2;
+
+        for (let c = 0; c < 2; c++) {
+          const value = (
+            field[i + c] * 12 +
+            field[l + c] +
+            field[r + c] +
+            field[u + c] +
+            field[b + c]
+          ) / 16;
+
+          scratch[i + c] = value * decay;
+          peak = Math.max(peak, Math.abs(scratch[i + c]));
+        }
+      }
+    }
+
+    field.set(scratch);
+
+    if (peak < 0.0004) {
+      field.fill(0);
+      state.fieldActive = false;
+    }
+  }
+
+  function render() {
+    if (!gl || contextLost || !program) return;
+
+    const s = settings;
+
+    resolveColor(s);
+    layoutField();
+
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, fieldTexture);
+
+    if (state.cols && state.rows) {
+      gl.texSubImage2D(
+        gl.TEXTURE_2D,
+        0,
+        0,
+        0,
+        state.cols,
+        state.rows,
+        gl.RG,
+        gl.FLOAT,
+        state.field
+      );
+    }
+
+    swirlData.fill(0);
+
+    state.swirls.forEach((swirl, k) => {
+      if (k >= MAX_SWIRLS) return;
+
+      const radius = 0.21 * (1 + 0.4 * swirl.age);
+      const ease = Math.exp(-swirl.age * 1.35) - Math.exp(-swirl.age * 10);
+      const fade = Math.min(1, (SWIRL_LIFE - swirl.age) / 0.8);
+      const strength = 3 * ease * fade * Math.pow(0.21 / radius, 2);
+
+      swirlData.set([swirl.x, swirl.y, radius, strength], k * 4);
+    });
+
+    gl.uniform2f(uniforms.uResolution, state.width, state.height);
+    gl.uniform1f(uniforms.uTime, state.phase);
+    gl.uniform3f(uniforms.uColor, state.color[0], state.color[1], state.color[2]);
+    gl.uniform2f(uniforms.uMouse, state.mouse[0], state.mouse[1]);
+    gl.uniform1f(uniforms.uAmplitude, s.amplitude);
+    gl.uniform1f(uniforms.uScale, s.scale);
+    gl.uniform1f(uniforms.uRotation, (s.rotation * Math.PI) / 180);
+    gl.uniform1i(uniforms.uDetail, s.detail);
+    gl.uniform1f(uniforms.uWarp, s.warp);
+    gl.uniform1f(uniforms.uHue, (s.hueShift * Math.PI) / 180);
+    gl.uniform1f(uniforms.uSaturation, s.saturation);
+    gl.uniform1f(uniforms.uBrightness, s.brightness);
+    gl.uniform1f(uniforms.uContrast, s.contrast);
+    gl.uniform1f(uniforms.uGrain, s.grain);
+    gl.uniform1f(uniforms.uSeed, state.seed);
+    gl.uniform1f(uniforms.uFade, s.fade);
+    gl.uniform1f(uniforms.uOpacity, s.opacity);
+    gl.uniform1f(uniforms.uStir, s.mouseReact ? s.stir : 0);
+    gl.uniform3f(
+      uniforms.uPointer,
+      pointer.x,
+      pointer.y,
+      s.mouseReact ? state.presence : 0
+    );
+    gl.uniform1f(uniforms.uSheen, s.sheen);
+    gl.uniform4fv(uniforms.uSwirls, swirlData);
+
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  function frame(now) {
+    rafId = 0;
+    if (destroyed || !visible || contextLost || snapshotActive) return;
+
+    const s = settings;
+    const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 1 / 60;
+    lastTime = now;
+
+    const moving = !reduce && s.speed > 0;
+    if (moving) state.phase += dt * s.speed;
+
+    const target = s.mouseReact && pointer.tracked
+      ? [pointer.x, pointer.y]
+      : [0.5, 0.5];
+
+    const follow = 1 - Math.exp(-dt * 5);
+    state.mouse[0] += (target[0] - state.mouse[0]) * follow;
+    state.mouse[1] += (target[1] - state.mouse[1]) * follow;
+
+    state.presence += (
+      (pointer.inside ? 1 : 0) - state.presence
+    ) * (1 - Math.exp(-dt * 4));
+
+    if (state.fieldActive) relaxField(dt);
+
+    state.swirls = state.swirls.filter(swirl => {
+      swirl.age += dt;
+      return swirl.age < SWIRL_LIFE;
+    });
+
+    if (s.grain > 0 && moving) {
+      state.seed = Math.floor(now / 42) % 997;
+    }
+
+    render();
+
+    const settling =
+      Math.abs(target[0] - state.mouse[0]) > 0.0005 ||
+      Math.abs(target[1] - state.mouse[1]) > 0.0005 ||
+      Math.abs((pointer.inside ? 1 : 0) - state.presence) > 0.002;
+
+    const busy = moving || settling || state.fieldActive || state.swirls.length > 0;
+
+    if (busy) {
+      rafId = requestAnimationFrame(frame);
+    } else {
+      lastTime = 0;
+    }
+  }
+
+  function wake() {
+    if (rafId || destroyed || !visible || contextLost || snapshotActive) return;
+    lastTime = 0;
+    rafId = requestAnimationFrame(frame);
+  }
+
+  function resize() {
+    if (destroyed || !gl) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2) * settings.resolution;
+
+    state.width = Math.max(1, root.clientWidth);
+    state.height = Math.max(1, root.clientHeight);
+
+    canvas.width = Math.max(1, Math.round(state.width * dpr));
+    canvas.height = Math.max(1, Math.round(state.height * dpr));
+
+    render();
+    wake();
+  }
+
+  function locate(event) {
+    const rect = root.getBoundingClientRect();
+    return {
+      x: (event.clientX - rect.left) / Math.max(1, rect.width),
+      y: 1 - (event.clientY - rect.top) / Math.max(1, rect.height)
+    };
+  }
+
+  function onPointerMove(event) {
+    const s = settings;
+    const { x, y } = locate(event);
+    const inside = x >= 0 && x <= 1 && y >= 0 && y <= 1;
+
+    if (inside && s.mouseReact && !reduce && pointer.inside && s.stir > 0) {
+      brush(x, y, x - pointer.x, y - pointer.y);
+    }
+
+    pointer.x = x;
+    pointer.y = y;
+    pointer.inside = inside;
+
+    if (inside) pointer.tracked = true;
+
+    wake();
+  }
+
+  function onPointerLeave() {
+    pointer.inside = false;
+    wake();
+  }
+
+  function onPointerDown(event) {
+    const s = settings;
+    if (!s.clickSwirl || reduce) return;
+
+    const { x, y } = locate(event);
+    if (x < 0 || x > 1 || y < 0 || y > 1) return;
+
+    if (state.swirls.length >= MAX_SWIRLS) {
+      if (state.swirls[0].age < SWIRL_LIFE - 0.4) return;
+      state.swirls.shift();
+    }
+
+    state.swirls.push({ x, y, age: 0 });
+    wake();
+  }
+
+  function onVisChange() {
+    if (!document.hidden) wake();
+  }
+
+  function onContextLost(event) {
+    event.preventDefault();
+    contextLost = true;
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = 0;
+  }
+
+  function onContextRestored() {
+    contextLost = false;
+    state.cols = 0;
+    state.rows = 0;
+    state.field = new Float32Array(0);
+    state.scratch = new Float32Array(0);
+
+    if (initGL()) {
+      resize();
+      wake();
+    }
+  }
+
+  function setParams(patch) {
+    if (destroyed) return;
+
+    clearTimeout(debounceTimer);
+
+    debounceTimer = setTimeout(() => {
+      if (destroyed) return;
+
+      const prevResolution = settings.resolution;
+      const prevPreset = settings.preset;
+      const incoming = patch && typeof patch === 'object' ? patch : {};
+      const nextPreset = incoming.preset !== undefined ? incoming.preset : prevPreset;
+
+      Object.assign(raw, incoming);
+
+      if (nextPreset !== prevPreset) {
+        const preset = PRESETS && PRESETS[nextPreset];
+        if (preset) {
+          Object.assign(raw, preset, { preset: nextPreset });
+        }
+      }
+
+      settings = normalizeSettings(raw);
+
+      if (settings.resolution !== prevResolution) {
+        resize();
+      } else {
+        render();
+        wake();
+      }
+    }, 50);
+  }
+
+  function destroy() {
+    if (destroyed) return;
+
+    destroyed = true;
+    clearTimeout(debounceTimer);
+
+    if (rafId) cancelAnimationFrame(rafId);
+
+    ro.disconnect();
+    io.disconnect();
+
+    document.removeEventListener('visibilitychange', onVisChange);
+    window.removeEventListener('pointermove', onPointerMove);
+    window.removeEventListener('pointerdown', onPointerDown);
+    document.documentElement.removeEventListener('pointerleave', onPointerLeave);
+    canvas.removeEventListener('webglcontextlost', onContextLost);
+    canvas.removeEventListener('webglcontextrestored', onContextRestored);
+
+    if (gl && !contextLost) {
+      if (fieldTexture) gl.deleteTexture(fieldTexture);
+      if (buffer) gl.deleteBuffer(buffer);
+      if (program) gl.deleteProgram(program);
+      if (vertexShader) gl.deleteShader(vertexShader);
+      if (fragmentShader) gl.deleteShader(fragmentShader);
+    }
+
+    if (root.parentNode) {
+      root.parentNode.removeChild(root);
+    }
+  }
+
+  function prepareSnapshot() {
+    if (destroyed) return;
+    snapshotActive = true;
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    render();
+  }
+
+  function restoreSnapshot() {
+    if (destroyed) return;
+    snapshotActive = false;
+    lastTime = 0;
+    wake();
+  }
+
+  if (!initGL()) {
+    if (root.parentNode) root.parentNode.removeChild(root);
+    return noop;
+  }
+
+  const ro = new ResizeObserver(() => {
+    resize();
+  });
+  ro.observe(root);
+
+  const io = new IntersectionObserver(
+    entries => {
+      visible = entries.some(entry => entry.isIntersecting);
+      if (visible) {
+        lastTime = 0;
+        wake();
+      }
+    },
+    { threshold: 0.1 }
+  );
+  io.observe(root);
+
+  document.addEventListener('visibilitychange', onVisChange);
+  window.addEventListener('pointermove', onPointerMove, { passive: true });
+  window.addEventListener('pointerdown', onPointerDown, { passive: true });
+  document.documentElement.addEventListener('pointerleave', onPointerLeave);
+  canvas.addEventListener('webglcontextlost', onContextLost, false);
+  canvas.addEventListener('webglcontextrestored', onContextRestored, false);
+
+  resize();
+
+  return {
+    setParams,
+    destroy,
+    prepareSnapshot,
+    restoreSnapshot
+  };
+}
+
+
+  return { make: makeIridescence, DEFAULTS: DEFAULTS, PRESETS: PRESETS, CONTROLS: CONTROLS };
+};
+var PARAMS={
+  "color": "#ffffff",
+  "hueShift": 0,
+  "saturation": 0,
+  "brightness": 0.55,
+  "contrast": 2.2,
+  "speed": 1,
+  "scale": 1,
+  "detail": 12,
+  "warp": 1,
+  "rotation": 0,
+  "mouseReact": true,
+  "amplitude": 0.1,
+  "stir": 0.5,
+  "sheen": 0.3,
+  "clickSwirl": true,
+  "grain": 0,
+  "fade": 0,
+  "opacity": 1,
+  "resolution": 1
+};
+(function(){var host=document.querySelector(".gl-canvas");if(!host)return;var E=iridescenceEngine(window);var cv=host.querySelector("canvas")||document.createElement("canvas");if(!cv.parentNode)host.appendChild(cv);E.make(cv,host,PARAMS);})();
+(function(){function cols(b){try{var a=JSON.parse(b.getAttribute('data-pcolors')||'[]');return a&&a.length?a:['#edccff'];}catch(e){return ['#edccff'];}}document.addEventListener('click',function(ev){var b=ev.target.closest('.gl-content__btn');if(!b)return;var r=b.getAttribute('data-click');if(r!=='ripple'&&r!=='particle'&&r!=='spark'&&r!=='bubble')return;var rect=b.getBoundingClientRect();var x=ev.clientX-rect.left,y=ev.clientY-rect.top;var cs=cols(b);if(r==='ripple'){var d=Math.max(rect.width,rect.height)*2;var s=document.createElement('span');s.style.cssText='position:absolute;left:'+(x-d/2)+'px;top:'+(y-d/2)+'px;width:'+d+'px;height:'+d+'px;border-radius:50%;pointer-events:none;background:'+cs[0]+';opacity:.5';b.appendChild(s);s.animate([{transform:'scale(0)',opacity:.5},{transform:'scale(1)',opacity:0}],{duration:600,easing:'ease-out'}).onfinish=function(){s.remove();};return;}var sp=(Number(b.getAttribute('data-spread'))||120);var n=r==='spark'?24:(r==='bubble'?14:10);for(var i=0;i<n;i++){var p=document.createElement('span');var ang=Math.random()*6.283,dist=sp*0.3+Math.random()*sp;var c=cs[i%cs.length];var sz=r==='spark'?(4+Math.random()*4):(r==='bubble'?(6+Math.random()*8):6);var st='position:absolute;left:'+x+'px;top:'+y+'px;width:'+sz+'px;height:'+sz+'px;pointer-events:none;';if(r==='spark'){st+='background:'+c+';border-radius:1px;height:'+(sz*(0.6+Math.random()))+'px';}else if(r==='bubble'){st+='border:1.5px solid '+c+';border-radius:50%;background:rgba(255,255,255,.08)';}else{st+='background:'+c+';border-radius:50%';}p.style.cssText=st;b.appendChild(p);var dx,dy;if(r==='bubble'){dx=(Math.random()-0.5)*sp*0.6;dy=-(sp*0.6+Math.random()*sp);}else{dx=Math.cos(ang)*dist;dy=Math.sin(ang)*dist-(r==='spark'?sp*0.3:0);}p.animate([{transform:'translate(0,0) rotate(0deg)',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) rotate('+(Math.random()*720-360)+'deg)',opacity:0}],{duration:700+Math.random()*400,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=(function(el){return function(){el.remove();};})(p);}},true);})();
+</script>
+</body>
+</html>

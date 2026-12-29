@@ -1,0 +1,68 @@
+name: XG STUDIO Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '23 2 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check committed pages and snapshots
+        run: node --test
+      - name: Restore previous observations
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            activity.json
+            releases.json
+          key: public-snapshot-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: public-snapshot-
+      - name: Refresh public data
+        id: refresh
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/snapshot.mjs
+      - name: Generate routes
+        run: node scripts/pages.mjs
+      - name: Check generated site
+        run: node --test
+      - name: Cache verified observations
+        if: steps.refresh.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            activity.json
+            releases.json
+          key: public-snapshot-${{ github.run_id }}-${{ github.run_attempt }}
+      - run: node scripts/package.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
