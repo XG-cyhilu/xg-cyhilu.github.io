@@ -207,15 +207,15 @@ function content(t, page, directory) {
 
 export function body(t, page, alternate, project, directory) {
   const label = project?.owner || (page === 'missing' ? '404' : 'XG STUDIO');
-  const heading = project?.name || t[page];
+  const heading = project?.name || (page === 'missing' ? 'HTTP ERROR 404 (Not Found)' : t[page]);
   const description = project?.text || t.description(page);
   const status = ['about','join','lab','missing'].includes(page) ? '' : `<div class="wrap status" id="status" role="status">${t.loading}</div>`;
   return `${header(t, page, alternate)}
 <main>
-  ${page === 'home' ? home(t, directory) : `<div class="ink" aria-hidden="true"></div>
+  ${page === 'home' ? home(t, directory) : `<div class="${page === 'missing' ? 'terrain' : 'ink'}" aria-hidden="true"></div>
   <div class="wrap interior">
     <div class="mast">
-      <div class="eyebrow">${escape(label)}</div><h1>${escape(heading)}</h1>
+      ${page === 'missing' ? '' : `<div class="eyebrow">${escape(label)}</div>`}<h1>${escape(heading)}</h1>
       <p class="lead">${escape(description)}</p>
       ${page === 'missing' ? '<code id="requested"></code>' : ''}
     </div>

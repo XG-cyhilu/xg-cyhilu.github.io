@@ -137,6 +137,7 @@ function loadDirectory() {
 
 async function init() {
   if (page === 'home') import('./hero.js');
+  else if (page === 'missing') (await import('./terrain.js')).terrain();
   else import('./ink.js').then(({ splashInk }) => splashInk($('.ink')));
   if (page === 'missing') $('#requested').textContent = location.pathname + location.search + location.hash;
   if (page === 'lab') (await import('./effects.js')).lab();

@@ -10,7 +10,7 @@
 - `plasma.js`：首页的体积光流改编自维护者提供的 [glcss.dev 等离子体](third_party/glcss.dev/等离子体.html)，使用单次渲染完成光线步进和着色，支持指针转向和点击脉冲。
 - `ink.js`：内页的墨迹拖尾、点击水花和流体压力计算改编自 [glcss.dev 泼墨](third_party/glcss.dev/泼墨.html)。两种动效在 WebGL 不可用时均改用 Canvas 2D 静态绘制。
 - `bends.js`：项目区背景改编自 [glcss.dev 色彩弯折](third_party/glcss.dev/色彩弯折.html)，使用蓝、紫两个色带，降低正文区域亮度。
-- `contours.js`：提交日历的等高线画法参考 [glcss.dev 嶂线](third_party/glcss.dev/1.html)。
+- `contours.js`、`terrain.js`（404 背景）：提交日历的等高线画法及 404 嶂线背景参考 [glcss.dev 嶂线](third_party/glcss.dev/1.html)。
 - `pearl.js`、`effects.js`：实验室的虹彩和点击旋涡改编自 [glcss.dev 珠光](third_party/glcss.dev/珠光.html)，波浪与褶皱参考 [丝绸](third_party/glcss.dev/3.html)，用周期性偏移模拟 [条纹玻璃](third_party/glcss.dev/条纹剥离.html)。Canvas 2D 模式的线条参考 [嶂线](third_party/glcss.dev/1.html)。
 
 上述本地示例未附单独的许可声明。

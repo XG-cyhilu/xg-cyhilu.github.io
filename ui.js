@@ -6,7 +6,7 @@ export const page = document.body.dataset.page;
 if (page === 'missing' && /^\/en(?:\/|$)/.test(location.pathname) && $('#english')) {
   document.documentElement.lang = 'en';
   document.body.replaceChildren($('#english').content);
-  document.title = `${language('en').missing} · XG STUDIO`;
+  document.title = 'HTTP ERROR 404 (Not Found) · XG STUDIO';
   $('meta[name="description"]').content = language('en').description('missing');
   $('link[rel="canonical"]').href = $('link[hreflang="en"]').href;
 }

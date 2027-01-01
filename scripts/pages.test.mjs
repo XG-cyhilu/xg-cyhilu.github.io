@@ -39,8 +39,8 @@ test('all generated files are current and bilingual routes, metadata and local l
     const path = '/' + file.replace(/index\.html$/, '');
     const base = path.replace(/^\/en\//, '/');
     assert.ok(text.includes(`<html lang="${file.startsWith('en/') ? 'en' : 'zh-CN'}">`));
-    const artwork = base === '/' ? 'plasma' : 'ink';
-    assert.ok(text.includes(`<div class="${artwork}" aria-hidden="true">`), `${file}: ${artwork}`);
+    const artwork = base === '/' ? 'plasma' : base === '/404.html' ? 'terrain' : 'ink';
+    assert.ok(text.includes(`<div class="${artwork}" aria-hidden="true"></div>`), `${file}: ${artwork}`);
     assets.add(`${artwork}.js`);
     assert.ok(text.includes(`<link rel="canonical" href="${origin}${path}">`));
     assert.ok(text.includes(`hreflang="zh-CN" href="${origin}${base}"`));
@@ -64,6 +64,11 @@ test('all generated files are current and bilingual routes, metadata and local l
       const url = detailURL(prefix, repoID(r), routes(snapshot.repos));
       assert.ok(output.get(url.slice(1) + 'index.html').includes(`data-repo="${repoID(r)}"`));
     }
+  }
+  for (const file of ['404.html', 'en/404.html']) {
+    const text = output.get(file);
+    assert.ok(text.includes('<h1>HTTP ERROR 404 (Not Found)</h1>'), `${file}: error title`);
+    assert.ok(text.includes('<div class="terrain" aria-hidden="true"></div>'), `${file}: topography background`);
   }
 });
 

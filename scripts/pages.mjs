@@ -30,7 +30,8 @@ export function generate(snapshot) {
       const path = suffix(key, paths[project?.id]);
       const alternate = (t.en ? '/' : '/en/') + path;
       const url = t.root + path;
-      const title = key === 'home' ? `XG STUDIO · ${t.studio}` : `${project?.id || t[key]} · XG STUDIO`;
+      const pageName = key === 'missing' ? 'HTTP ERROR 404 (Not Found)' : (project?.id || t[key]);
+      const title = key === 'home' ? `XG STUDIO · ${t.studio}` : `${pageName} · XG STUDIO`;
       const description = escape(project?.text || t.description(key));
       const file = url.slice(1) + (url.endsWith('/') ? 'index.html' : '');
       const bilingualError = key === 'missing' && !t.en;
