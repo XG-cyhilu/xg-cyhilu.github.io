@@ -1,5 +1,5 @@
 {
-  "updated": 1798529055385,
+  "updated": 1798798910486,
   "repos": [
     {
       "owner": "XG-STUDIO-Dev",
@@ -18,6 +18,10 @@
       "samples": [
         [
           1798529055385,
+          18
+        ],
+        [
+          1798798910486,
           18
         ]
       ]
@@ -40,6 +44,10 @@
         [
           1798529055385,
           7
+        ],
+        [
+          1798798910486,
+          7
         ]
       ]
     },
@@ -51,15 +59,19 @@
       "archived": false,
       "fork": false,
       "branch": "main",
-      "pushed": "2026-12-19T04:13:13Z",
+      "pushed": "2027-01-01T06:36:53Z",
       "description": "A general-purpose component library written in C++.",
       "language": "C++",
       "license": "Apache-2.0",
       "forks": 0,
-      "modified": "2026-12-28T14:33:48Z",
+      "modified": "2027-01-01T06:41:44Z",
       "samples": [
         [
           1798529055385,
+          6
+        ],
+        [
+          1798798910486,
           6
         ]
       ]
@@ -82,6 +94,10 @@
         [
           1798529055385,
           3
+        ],
+        [
+          1798798910486,
+          3
         ]
       ]
     },
@@ -93,15 +109,19 @@
       "archived": false,
       "fork": false,
       "branch": "main",
-      "pushed": "2026-12-27T11:55:59Z",
+      "pushed": "2027-01-01T06:34:38Z",
       "description": "A Direct3D11 + C++17 UI library. The next-gen rewrite of XGStudio-cpp-UI.",
       "language": "C++",
       "license": "Apache-2.0",
       "forks": 0,
-      "modified": "2026-12-28T14:33:55Z",
+      "modified": "2027-01-01T06:36:29Z",
       "samples": [
         [
           1798529055385,
+          6
+        ],
+        [
+          1798798910486,
           6
         ]
       ]
@@ -114,16 +134,41 @@
       "archived": false,
       "fork": false,
       "branch": "master",
-      "pushed": "2026-12-27T11:39:23Z",
+      "pushed": "2027-01-01T06:25:52Z",
       "description": "Fluent2's native web UI library.",
       "language": "TypeScript",
       "license": "MIT",
       "forks": 0,
-      "modified": "2026-12-28T14:34:00Z",
+      "modified": "2027-01-01T06:27:33Z",
       "samples": [
         [
           1798529055385,
           4
+        ],
+        [
+          1798798910486,
+          4
+        ]
+      ]
+    },
+    {
+      "owner": "XG-STUDIO-Dev",
+      "name": "FileDeck",
+      "stars": 3,
+      "private": false,
+      "archived": false,
+      "fork": false,
+      "branch": "main",
+      "pushed": "2027-01-01T06:18:33Z",
+      "description": "An IDE-style Windows file workbench: local files, SFTP, Git and terminal in one window.",
+      "language": "C++",
+      "license": "Apache-2.0",
+      "forks": 0,
+      "modified": "2026-12-31T09:43:54Z",
+      "samples": [
+        [
+          1798798910486,
+          3
         ]
       ]
     }
@@ -134,7 +179,8 @@
     "XG-STUDIO-Dev/XGStudio-cpp-Core": "XGStudio-cpp-Core",
     "XG-STUDIO-Dev/XG-STUDIO-DOCS": "XG-STUDIO-DOCS",
     "XG-STUDIO-Dev/XGStudio-cpp-UI-Pro": "XGStudio-cpp-UI-Pro",
-    "XG-STUDIO-Dev/fluent-core": "fluent-core"
+    "XG-STUDIO-Dev/fluent-core": "fluent-core",
+    "XG-STUDIO-Dev/FileDeck": "FileDeck"
   },
   "members": []
 }

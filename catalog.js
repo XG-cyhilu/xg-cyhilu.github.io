@@ -18,6 +18,11 @@ const projects = {
     text: ['用 TypeScript 实现的 Fluent 2 控件，零外部依赖，可用于网页、WebView2 和 Tauri。',
       'Dependency-free Fluent 2 components in TypeScript for browsers, WebView2 and Tauri.']
   },
+  [`${owner}/FileDeck`]: {
+    type: 'app', icon: 'panels', tech: 'C++20 · Go · Direct3D 11',
+    text: ['IDE 风格的 Windows 文件工作台，在同一个窗口内整合本地文件、SFTP 远程浏览、Git 状态与提交、PowerShell 终端。',
+      'An IDE-style Windows file workbench combining local files, SFTP browsing, Git status and commits, and a PowerShell terminal in one window.']
+  },
   [`${owner}/Void-Craft-Launcher--VCL`]: {
     type: 'app', icon: 'cube', tech: 'C++17 · Direct2D', doc: 'void-craft-launcher',
     text: ['面向 Minecraft Java 版的原生启动器。支持扫描本地版本和浏览 Modrinth 资源，正在重构中。',
